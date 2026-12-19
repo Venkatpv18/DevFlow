@@ -1,14 +1,11 @@
 # DevFlow
-
 ### Software Development Lifecycle & Engineering Workflow Management Platform
 
-**DevFlow** is a full-stack MERN application designed to help software development teams organize projects, manage team members, track issues, plan sprints, and monitor engineering workflows through a centralized workspace.
+DevFlow is a full-stack MERN application designed to help software development teams organize projects, coordinate team members, track issues and manage sprint-based development workflows through a centralized engineering workspace.
 
-It brings essential software development activities together with project-level access control, issue management, sprint planning, Kanban workflows, and dashboard summaries.
-
-**Live Application:** [Open DevFlow](https://devflow-nu-ten.vercel.app/login)  
-**Backend Health:** [Check API Status](https://devflow-nu-ten.vercel.app/api/v1/health)  
-**GitHub Repository:** [Venkatpv18/DevFlow](https://github.com/Venkatpv18/DevFlow)
+**Live Application:** https://devflow-nu-ten.vercel.app/login  
+**GitHub Repository:** https://github.com/Venkatpv18/DevFlow  
+**Backend Health Check:** https://devflow-6tgp.onrender.com/api/v1/health
 
 ---
 
@@ -16,112 +13,89 @@ It brings essential software development activities together with project-level 
 
 1. [Overview](#overview)
 2. [Features](#features)
-3. [Application Screenshots](#application-screenshots)
+3. [Screenshots](#screenshots)
 4. [Technology Stack](#technology-stack)
-5. [System Architecture](#system-architecture)
+5. [Application Architecture](#application-architecture)
 6. [Project Structure](#project-structure)
 7. [Getting Started](#getting-started)
-8. [Environment Configuration](#environment-configuration)
+8. [Environment Variables](#environment-variables)
 9. [Available Commands](#available-commands)
 10. [API Overview](#api-overview)
 11. [Testing and Verification](#testing-and-verification)
 12. [Deployment](#deployment)
 13. [AI-Assisted Development Using Code0](#ai-assisted-development-using-code0)
-14. [Limitations and Future Improvements](#limitations-and-future-improvements)
+14. [Known Limitations and Future Improvements](#known-limitations-and-future-improvements)
 15. [Author](#author)
 
 ---
 
 ## 1. Overview
 
-Software development teams need an organized way to coordinate projects, assign responsibilities, track development issues, and monitor sprint progress.
+Software development teams need an organized way to manage projects, assign responsibilities, track development issues and monitor sprint progress.
 
-DevFlow addresses these requirements by providing a centralized engineering workflow management platform.
+DevFlow addresses this requirement by providing a centralized workspace for essential software engineering workflows.
 
-The application follows a modular architecture:
+The application follows a modular client-server architecture. The React frontend communicates with a Node.js and Express REST API, while MongoDB provides persistent data storage through Mongoose.
 
-- **Frontend:** React and Vite for the user interface.
-- **Backend:** Node.js and Express.js for REST API development.
-- **Database:** MongoDB with Mongoose for persistent data storage.
-- **Authentication:** JWT-based authentication using secure HttpOnly cookies.
-- **Authorization:** Project-level owner and member permissions.
-
-The application supports the core workflow from project creation and team collaboration to issue tracking and sprint execution.
+Authentication, project membership and role-based authorization help protect application operations.
 
 ## 2. Features
 
 ### Authentication and Access Control
-
 - User registration and login.
 - JWT-based authentication using HttpOnly cookies.
-- Secure cookie configuration for production.
-- CSRF protection and origin validation.
+- CSRF protection and allowed-origin validation.
 - Protected application routes.
-- Project-level role-based authorization.
+- Project owner and member roles.
+- Role-based access restrictions.
 
 ### Project Management
-
-- Create and manage software projects.
-- Store project names, keys, and descriptions.
-- View project information.
+- Create and view projects.
+- Manage project names, keys and descriptions.
 - Add and manage project members.
-- Support project owner and member roles.
+- Apply owner and member permissions.
 - Restrict owner-only operations, including project archiving.
 
-### Issue Management
-
-- Create and view development issues.
-- Manage issue information and workflow status.
+### Issue Tracking
+- Create and view project issues.
 - Assign issues to project members.
-- Associate issues with projects and sprints.
-- Maintain project-level access restrictions.
+- Update issue details and workflow status.
+- Organize issues within projects and sprints.
 
-### Sprint Planning and Kanban
-
-- Create and manage project sprints.
-- Start and complete sprint workflows.
-- Organize issues into sprints.
+### Sprint Management and Kanban
+- Create and manage sprints.
+- Start and track sprint progress.
 - View sprint work through a Kanban board.
 - Move issues through workflow statuses.
-- Track sprint progress.
 
 ### Dashboard
-
-- Display project and issue summaries.
-- View issue status totals.
+- View project and issue summaries.
+- Review issue status totals.
 - Monitor project-level workflow information.
-- Retrieve dashboard information through backend aggregation logic.
 
-## 3. Application Screenshots
+## 3. Screenshots
 
 The following screenshots demonstrate the main application interfaces and workflows.
 
 ### Login Page
-
 ![DevFlow Login Page](docs/screenshots/login.png)
 
 ### Registration Page
-
 ![DevFlow Registration Page](docs/screenshots/registration.png)
 
 ### Dashboard
-
 ![DevFlow Dashboard](docs/screenshots/dashboard.png)
 
-### Projects Section
-
+### Projects
 ![DevFlow Projects](docs/screenshots/projects.png)
 
 ### Project Details
-
 ![DevFlow Project Details](docs/screenshots/project-details.png)
 
 ### Issue Management
-
 ![DevFlow Issue Management](docs/screenshots/issues.png)
 
-### Sprint and Kanban Board
-
+### Sprint Board
 ![DevFlow Sprint Board](docs/screenshots/sprints.png)
 
 ## 4. Technology Stack
@@ -130,119 +104,106 @@ The following screenshots demonstrate the main application interfaces and workfl
 |---|---|
 | Frontend | React.js, Vite, JavaScript |
 | Backend | Node.js, Express.js |
-| Database | MongoDB, Mongoose |
+| Database | MongoDB Atlas, Mongoose |
 | API | REST APIs |
 | Authentication | JWT, HttpOnly Cookies |
 | Security | CSRF Protection, Origin Validation, Role-Based Authorization |
 | Frontend Testing | Vitest, React Testing Library |
 | Backend Testing | Node.js Built-in Test Runner |
-| Deployment | Vercel, Render |
-| Database Hosting | MongoDB Atlas |
+| Deployment | Vercel, Render, MongoDB Atlas |
 | Version Control | Git, GitHub |
 
-## 5. System Architecture
-
-DevFlow uses a modular client-server architecture.
+## 5. Application Architecture
 
 ```text
-                 USER / BROWSER
+                    Browser
                        |
                        v
-              REACT + VITE CLIENT
+             React + Vite Frontend
                     (Vercel)
                        |
                        | /api/v1/*
                        v
-                VERCEL API REWRITE
+               Vercel API Rewrite
                        |
                        v
-               EXPRESS REST API
+               Express REST API
                     (Render)
                        |
           +------------+------------+
           |            |            |
           v            v            v
-     Authentication  Projects     Issues
+     Authentication  Projects    Issues
+     & Authorization & Members   & Sprints
           |            |            |
           +------------+------------+
                        |
-                 Sprint Services
-                       |
-                 Dashboard Services
+                       v
+                    Mongoose
                        |
                        v
-                   MONGOOSE
-                       |
-                       v
-                 MONGODB ATLAS
+                 MongoDB Atlas
 ```
 
-The React frontend communicates with the backend through versioned REST API endpoints under `/api/v1`.
+The browser communicates with the frontend hosted on Vercel. API requests under `/api/v1` are forwarded to the Express backend hosted on Render.
 
-A Vercel rewrite forwards API requests to the Express backend hosted on Render. Mongoose handles database operations with MongoDB Atlas.
+The backend handles authentication, authorization and application operations. Mongoose manages database interactions with MongoDB Atlas.
 
 ## 6. Project Structure
 
 ```text
 DevFlow/
-│
-├── client/
-│   └── src/
-│       ├── api/
-│       ├── app/
-│       ├── features/
-│       │   ├── auth/
-│       │   ├── dashboard/
-│       │   ├── issues/
-│       │   ├── projects/
-│       │   └── sprints/
-│       ├── styles/
-│       └── test/
-│
-├── server/
-│   ├── src/
-│   │   ├── config/
-│   │   ├── middleware/
-│   │   ├── modules/
-│   │   │   ├── auth/
-│   │   │   ├── dashboard/
-│   │   │   ├── issues/
-│   │   │   ├── projects/
-│   │   │   ├── sprints/
-│   │   │   └── users/
-│   │   ├── utils/
-│   │   └── server.js
-│   └── test/
-│
-├── docs/
-│   └── screenshots/
-│       ├── login.png
-│       ├── registration.png
-│       ├── dashboard.png
-│       ├── projects.png
-│       ├── project-details.png
-│       ├── issues.png
-│       └── sprints.png
-│
-├── .env.example
-├── .gitignore
-├── CODE0_DEVELOPMENT_LOG.md
-├── package.json
-├── package-lock.json
-├── vercel.json
-└── README.md
+|
+|-- client/
+|   |-- src/
+|       |-- api/
+|       |-- app/
+|       |-- features/
+|       |   |-- auth/
+|       |   |-- dashboard/
+|       |   |-- issues/
+|       |   |-- projects/
+|       |   |-- sprints/
+|       |-- styles/
+|       |-- test/
+|
+|-- server/
+|   |-- src/
+|   |   |-- config/
+|   |   |-- middleware/
+|   |   |-- modules/
+|   |   |   |-- auth/
+|   |   |   |-- dashboard/
+|   |   |   |-- issues/
+|   |   |   |-- projects/
+|   |   |   |-- sprints/
+|   |   |   |-- users/
+|   |   |-- utils/
+|   |   |-- server.js
+|   |-- test/
+|
+|-- docs/
+|   |-- screenshots/
+|
+|-- .env.example
+|-- .gitignore
+|-- package.json
+|-- package-lock.json
+|-- vercel.json
+|-- CODE0_DEVELOPMENT_LOG.md
+|-- README.md
 ```
 
 ## 7. Getting Started
 
 ### Prerequisites
 
-Install the following before running the application:
+Install the following before running the project:
 
-- Node.js 20.19 or later.
-- npm.
-- MongoDB Atlas account or a local MongoDB instance.
-- Git.
+- Node.js
+- npm
+- Git
+- MongoDB Atlas account or a local MongoDB instance
 
 ### Step 1: Clone the Repository
 
@@ -263,107 +224,99 @@ npm install
 
 Create a `.env` file inside the `server` directory using the root `.env.example` as a reference.
 
-Configure the required database connection and security variables.
+Configure the required database connection string and application secrets.
 
 ### Step 4: Start the Application
 
-Run the following command from the project root:
+From the project root, run:
 
 ```bash
 npm run dev
 ```
 
-### Step 5: Open the Application
+The frontend and backend development servers will start using the configured workspace scripts.
 
-Default local development addresses:
+**Default local addresses:**
 
-| Service | Address |
-|---|---|
-| Frontend | http://localhost:5173 |
-| Backend | http://localhost:4000 |
-| API Health | http://localhost:4000/api/v1/health |
+- Frontend: `http://localhost:5173`
+- Backend: `http://localhost:4000`
+- API Health: `http://localhost:4000/api/v1/health`
 
-## 8. Environment Configuration
+## 8. Environment Variables
 
 Configure the following variables in `server/.env`:
 
-| Variable | Description |
+| Variable | Purpose |
 |---|---|
 | `NODE_ENV` | Application runtime environment |
 | `PORT` | Backend server port |
-| `CLIENT_ORIGIN` | Allowed frontend application origin |
+| `CLIENT_ORIGIN` | Allowed frontend origin |
 | `MONGODB_URI` | MongoDB connection string |
 | `JWT_SECRET` | Secret used for JWT signing |
 | `CSRF_SECRET` | Secret used for CSRF protection |
 
-**Security considerations:**
+Use strong, separate values for `JWT_SECRET` and `CSRF_SECRET`.
 
-- Use strong, unique values for JWT and CSRF secrets.
-- Never commit real environment credentials to GitHub.
-- Keep the local `.env` file excluded from version control.
-- Configure production environment variables through the hosting provider.
+**Security note:** Never commit real environment variables, database credentials or application secrets to GitHub. Configure production values through the hosting provider's environment settings.
 
 ## 9. Available Commands
 
-Run these commands from the project root.
+Run these commands from the repository root.
 
 | Command | Description |
 |---|---|
 | `npm install` | Install project dependencies |
 | `npm run dev` | Start frontend and backend development servers |
-| `npm test` | Run configured automated tests |
+| `npm test` | Run configured test suites |
 | `npm run build` | Build the frontend for production |
 
 ## 10. API Overview
 
-All backend API routes use the `/api/v1` prefix.
+The backend API is organized under the `/api/v1` prefix.
 
-| API Endpoint | Purpose |
+| API Route | Purpose |
 |---|---|
 | `/api/v1/health` | Backend health check |
-| `/api/v1/auth` | Registration, login, logout, and current-user authentication |
-| `/api/v1/projects` | Project and membership management |
+| `/api/v1/auth` | Registration, login, logout and authentication |
+| `/api/v1/projects` | Project and membership operations |
 | `/api/v1/issues` | Issue management |
 | `/api/v1/sprints` | Sprint management |
 | `/api/v1/dashboard` | Dashboard summaries |
 
-The route modules under `server/src/modules/` contain the implemented HTTP methods, validation, and endpoint-specific logic.
+Refer to the corresponding route modules under `server/src/modules/` for implemented HTTP methods, validation and endpoint details.
 
 ## 11. Testing and Verification
 
-Testing was performed using the Node.js built-in test runner for backend tests and Vitest with React Testing Library for frontend tests.
+Testing was performed to verify the major application components and workflows.
 
-### Recorded Automated Test Results
+### Automated Test Results
 
 | Test Area | Result |
 |---|---:|
-| Backend Tests | 30 Passed |
-| Frontend Tests | 7 Passed |
-| **Total Tests** | **37 Passed** |
+| Backend Tests | 30 passed |
+| Frontend Tests | 7 passed |
+| **Total Tests** | **37 passed** |
 | Frontend Production Build | Successful |
 
-### Manual Workflow Verification
+### Verification Activities
 
-The following application workflows were manually checked during development:
+- Backend API and application behavior.
+- Authentication and protected access.
+- Project and membership operations.
+- Owner and member permissions.
+- Issue and sprint workflows.
+- Frontend component behavior.
+- Production frontend build.
 
-- User registration and login.
-- Project creation.
-- Adding project members.
-- Owner and member permission checks.
-- Issue creation and status updates.
-- Sprint workflows.
-- Dashboard display.
-- Backend health endpoint.
+The recorded automated test results do not represent complete end-to-end coverage of every production workflow.
 
-These results represent recorded development verification. They do not imply that every production workflow has complete end-to-end test coverage.
-
-To rerun the tests:
+To run the tests again:
 
 ```bash
 npm test
 ```
 
-To generate a production frontend build:
+To build the frontend:
 
 ```bash
 npm run build
@@ -371,54 +324,53 @@ npm run build
 
 ## 12. Deployment
 
-The application is deployed using separate frontend and backend hosting services.
+DevFlow is deployed using the following services:
 
-| Component | Platform | Deployment |
+| Component | Platform | Link |
 |---|---|---|
-| Frontend | Vercel | [DevFlow Application](https://devflow-nu-ten.vercel.app/login) |
-| Backend | Render | [Backend Service](https://devflow-6tgp.onrender.com) |
-| Backend Health | Render | [Health Endpoint](https://devflow-6tgp.onrender.com/api/v1/health) |
+| Frontend | Vercel | https://devflow-nu-ten.vercel.app/login |
+| Backend | Render | https://devflow-6tgp.onrender.com |
+| Backend Health | Render | https://devflow-6tgp.onrender.com/api/v1/health |
 | Database | MongoDB Atlas | Managed cloud database |
 
-The frontend uses a Vercel rewrite to forward `/api/v1` requests to the Render backend.
-
-The backend root URL is an API service and may return `NOT_FOUND` at `/`. Use the health endpoint to verify backend availability.
+The frontend uses a Vercel rewrite to forward API requests to the deployed backend.
 
 ## 13. AI-Assisted Development Using Code0
 
-Code0, the VS Code AI development extension specified in the technical assessment, was incorporated into the DevFlow development workflow.
+Code0, the VS Code AI development extension, was incorporated into the development workflow for selected planning and development assistance.
 
-The recorded development plan covered the following five activities:
+The following five activities are documented in the development activity log:
 
 | No. | Development Activity | Independent Review and Verification |
 |---|---|---|
-| 1 | Application understanding and architecture planning | Reviewed the proposed MERN structure and selected the modular client-server approach. |
-| 2 | Backend foundation and test harness | Reviewed backend configuration and test structure; verified backend behavior through automated tests. |
-| 3 | Authentication and project role management | Reviewed authentication and authorization behavior and checked protected operations and role permissions. |
-| 4 | Project and membership management | Reviewed project and membership workflows and verified project creation and member-related operations. |
-| 5 | Issue tracking and sprint/Kanban workflows | Reviewed issue and sprint workflows and verified the relevant API and application behavior. |
+| 1 | Application understanding and architecture planning | Reviewed the application structure and technology choices. |
+| 2 | Backend foundation and test harness | Reviewed backend organization and test configuration. |
+| 3 | Authentication and project role management | Reviewed authentication behavior and permission handling. |
+| 4 | Project and membership management | Reviewed project operations and membership access. |
+| 5 | Issue tracking and sprint/Kanban workflows | Reviewed workflow behavior and tested relevant operations. |
 
-**Important development note:** These activities describe the recorded Code0 development plan and workflow. They do not claim that Code0 independently generated every corresponding implementation or that every feature was completed by AI.
+### Independent Development and Verification
 
-After the available Code0 usage allowance was exhausted, dashboard implementation, additional interface refinements, deployment configuration, integration work, and further verification continued independently.
+Code0 was used as an assistance tool during selected development activities. Its suggestions and planned tasks were not treated as proof that every feature was independently generated by the tool.
 
-The project was reviewed, integrated, debugged, and tested throughout development.
+The dashboard implementation, subsequent UI refinements, deployment configuration and additional verification were completed independently after the available Code0 allowance was exhausted.
 
-For further details, see [CODE0_DEVELOPMENT_LOG.md](CODE0_DEVELOPMENT_LOG.md).
+The implementation was reviewed, integrated, debugged and tested as part of the development process.
 
-## 14. Limitations and Future Improvements
+For further details, refer to the [Code0 Development Activity Log](CODE0_DEVELOPMENT_LOG.md).
 
-The current implementation focuses on authentication, project and membership management, issue tracking, sprint workflows, and dashboard summaries.
+## 14. Known Limitations and Future Improvements
+
+The current implementation focuses on core project management and engineering workflows.
 
 Potential future improvements include:
 
-- Persistent code review workflows.
-- Release management.
-- Notifications and activity feeds.
-- Advanced issue filtering and search.
-- Expanded project reporting and analytics.
-- Additional automated end-to-end and concurrency testing.
-- Further accessibility and responsive-interface refinements.
+- Dedicated code review workflows.
+- Release and deployment management.
+- Expanded activity history and notifications.
+- Advanced filtering and reporting.
+- Additional end-to-end and concurrency testing.
+- Further accessibility and responsive-design improvements.
 
 ## 15. Author
 
@@ -426,9 +378,9 @@ Potential future improvements include:
 
 Computer Science and Engineering Undergraduate
 
-- **GitHub:** [Venkatpv18](https://github.com/Venkatpv18)
-- **Project Repository:** [DevFlow](https://github.com/Venkatpv18/DevFlow)
+- **GitHub:** https://github.com/Venkatpv18
+- **Project Repository:** https://github.com/Venkatpv18/DevFlow
 
 ---
 
-*DevFlow — Plan projects, track issues, and coordinate engineering work.*
+*DevFlow – Plan projects, track issues and coordinate engineering work.*
